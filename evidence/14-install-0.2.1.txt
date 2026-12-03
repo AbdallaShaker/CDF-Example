@@ -1,0 +1,8 @@
+$ oml install @abdallashaker/cdf-mission-method@^0.2.1 -r http://localhost:4873
+
+added 1 package in 953ms
+
+✓ Installed 1 package(s) into deps/
+  • @abdallashaker/cdf-mission-method@0.2.1
+  "version": "0.2.1",
+1

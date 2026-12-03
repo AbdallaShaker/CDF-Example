@@ -5,4 +5,5 @@ description bundle <https://example.com/cdf-example/bundle#> as d-bundle {
     includes <https://example.com/cdf-example/components#>
     includes <https://example.com/cdf-example/connections#>
     includes <https://example.com/cdf-example/masses#>
+    includes <https://example.com/cdf-example/requirements#>
 }

@@ -1,0 +1,31 @@
+$ oml install @abdallashaker/cdf-mission-method@^0.2.0 -r http://localhost:4873
+
+added 1 package in 900ms
+
+✓ Installed 1 package(s) into deps/
+  • @abdallashaker/cdf-mission-method@0.2.0
+$ cat deps/@abdallashaker/cdf-mission-method/package.json
+{
+  "name": "@abdallashaker/cdf-mission-method",
+  "version": "0.2.0",
+  "description": "Mission analysis and multidisciplinary coordination",
+  "_omlGenerated": true
+}
+
+$ ls deps/@abdallashaker/cdf-mission-method/md/cdf/system-analysis deps/@abdallashaker/cdf-mission-method/oml/cdf.example/method/codegen
+deps/@abdallashaker/cdf-mission-method/md/cdf/system-analysis:
+budgets.md
+component-pair.md
+component.md
+components.md
+dashboard.md
+discipline.md
+findings.md
+masses.md
+subsystem-requirements.md
+system-requirements.md
+traceability.md
+
+deps/@abdallashaker/cdf-mission-method/oml/cdf.example/method/codegen:
+icd.oml
+reqspec.oml

@@ -1,0 +1,2 @@
+$ oml render
+render: 25 markdown file(s) rendered in build\web [519ms]

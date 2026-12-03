@@ -1,0 +1,10 @@
+$ oml validate   # ACS_2 without a discipline and with a budget kind but no limit
+  element: ACS_2
+  property: Responsible discipline
+  message: BR1: Allocate each requirement to at least one responsible discipline.
+  element: ACS_2
+  property: -
+  message: BR5: A budget requirement needs a budget kind, a sense, a limit value and the component it applies to.
+validate: 6 SHACL target(s) scanned [49ms]; 1 failing block(s), 2 error(s), 0 warning(s)
+$ oml validate   # file restored
+validate: 6 SHACL target(s) scanned [48ms]

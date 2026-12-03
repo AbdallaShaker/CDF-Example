@@ -1,0 +1,6 @@
+$ oml lint
+lint: 32 OML file(s) checked. [367ms]
+$ oml validate
+validate: 6 SHACL target(s) scanned [323ms]
+$ oml reason
+reason: 27 ontology file(s) checked via 4 import root(s) [2.5s]

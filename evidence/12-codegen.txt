@@ -1,0 +1,10 @@
+$ oml codegen -c icd
+codegen: generated 1 file(s), 1 changed, 1 written [101ms]
+  * build/docs/NileWQSat-ICD.md
+$ oml codegen -c reqspec
+codegen: generated 5 file(s), 5 changed, 5 written [57ms]
+  * build/docs/requirements/AttitudeControl-Requirements.md
+  * build/docs/requirements/Communications-Requirements.md
+  * build/docs/requirements/Payload-Requirements.md
+  * build/docs/requirements/Power-Requirements.md
+  * build/docs/requirements/Systems-Requirements.md

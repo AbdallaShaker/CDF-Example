@@ -9,7 +9,7 @@ project:
 sources: [ src ]
 
 dependencies:
-  "@abdallashaker/cdf-mission-method": "^0.1.1"
+  "@abdallashaker/cdf-mission-method": "^0.2.1"
 
 defaults:
   render: -m src/md -b build/web -c src/oml/example.com/cdf-example/bundle.oml

@@ -1,0 +1,185 @@
+@dc:title "Nile water-quality satellite: requirements"
+@dc:description "What the river authority needs, broken down into a mass and a power budget for the satellite, an allocation for each subsystem and the first subsystem requirements. The values are first estimates for the study."
+description <https://example.com/cdf-example/requirements#> as requirements {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    uses <https://www.modelware.io/sierra/base#> as base
+    uses <https://www.modelware.io/sierra/cdf#> as cdf
+    uses <https://www.modelware.io/sierra/requirements#> as req
+    uses <https://www.modelware.io/sierra/stakeholder#> as stakeholder
+    extends <https://example.com/cdf-example/team#> as team
+    extends <https://example.com/cdf-example/work#> as work
+    extends <https://example.com/cdf-example/components#> as components
+
+    // ---------------- Customer ----------------
+    @rdfs:label "River authority"
+    instance RiverAuthority : stakeholder:Stakeholder [
+        base:description "The authority that monitors water quality along the Nile and pays for the mission."
+    ]
+    @rdfs:label "Launch as a small rideshare satellite"
+    instance RideshareConcern : stakeholder:Concern [
+        base:description "The satellite has to fit a low-cost rideshare launch slot."
+        stakeholder:isExpressedBy RiverAuthority
+        base:priority "High"
+    ]
+
+    // ---------------- Mission level ----------------
+    @rdfs:label "NWQ-MR-1"
+    instance MR_1 : cdf:MissionRequirement [
+        base:expression "The satellite shall have a launch mass of no more than 8 kg."
+        cdf:sourceId "NWQ-MR-1"
+        base:priority "High"
+        stakeholder:isStatedBy RiverAuthority
+        req:satisfies RideshareConcern
+        cdf:allocatedTo team:Systems
+        cdf:addressedBy work:DataHandlingDesign
+    ]
+    @rdfs:label "NWQ-MR-2"
+    instance MR_2 : cdf:MissionRequirement [
+        base:expression "The satellite shall image the river with an orbit-average power of no more than 20 W."
+        cdf:sourceId "NWQ-MR-2"
+        base:priority "High"
+        stakeholder:isStatedBy RiverAuthority
+        req:satisfies RideshareConcern
+        cdf:allocatedTo team:Power
+        cdf:addressedBy work:PowerDesign
+    ]
+
+    // ---------------- System level: the two budgets ----------------
+    @rdfs:label "NWQ-SR-1"
+    instance SR_1 : cdf:SystemRequirement [
+        base:expression "The satellite mass shall not exceed 8 kg, keeping a 10% system margin."
+        cdf:sourceId "NWQ-SR-1"
+        req:derivedFrom MR_1
+        cdf:allocatedTo team:Systems
+        cdf:constrains components:NileWQSat
+        cdf:budgetKind "Mass"
+        cdf:limitValue 8.0
+        cdf:limitSense "AtMost"
+        cdf:margin 0.1
+    ]
+    @rdfs:label "NWQ-SR-2"
+    instance SR_2 : cdf:SystemRequirement [
+        base:expression "The subsystems together shall consume no more than 20 W averaged over an orbit, keeping a 10% system margin."
+        cdf:sourceId "NWQ-SR-2"
+        req:derivedFrom MR_2
+        cdf:allocatedTo team:Power
+        cdf:constrains components:NileWQSat
+        cdf:budgetKind "Power"
+        cdf:limitValue 20.0
+        cdf:limitSense "AtMost"
+        cdf:margin 0.1
+    ]
+
+    // ---------------- System level: mass allocation to each subsystem ----------------
+    @rdfs:label "NWQ-PAY-1"
+    instance PAY_1 : cdf:SystemRequirement [
+        base:expression "The payload shall have a mass of no more than 3.8 kg."
+        cdf:sourceId "NWQ-PAY-1"
+        req:derivedFrom MR_1
+        cdf:allocatedTo team:Payload
+        cdf:constrains components:PayloadSubsystem
+        cdf:budgetKind "Mass"
+        cdf:limitValue 3.8
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-EPS-1"
+    instance EPS_1 : cdf:SystemRequirement [
+        base:expression "The power subsystem shall have a mass of no more than 1.8 kg."
+        cdf:sourceId "NWQ-EPS-1"
+        req:derivedFrom MR_1
+        cdf:allocatedTo team:Power
+        cdf:constrains components:PowerSubsystem
+        cdf:budgetKind "Mass"
+        cdf:limitValue 1.8
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-DH-1"
+    instance DH_1 : cdf:SystemRequirement [
+        base:expression "The data handling subsystem shall have a mass of no more than 0.4 kg."
+        cdf:sourceId "NWQ-DH-1"
+        req:derivedFrom MR_1
+        cdf:allocatedTo team:Systems
+        cdf:constrains components:DataHandlingSubsystem
+        cdf:budgetKind "Mass"
+        cdf:limitValue 0.4
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-COM-1"
+    instance COM_1 : cdf:SystemRequirement [
+        base:expression "The communications subsystem shall have a mass of no more than 0.3 kg."
+        cdf:sourceId "NWQ-COM-1"
+        req:derivedFrom MR_1
+        cdf:allocatedTo team:Communications
+        cdf:constrains components:CommsSubsystem
+        cdf:budgetKind "Mass"
+        cdf:limitValue 0.3
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-ACS-1"
+    instance ACS_1 : cdf:SystemRequirement [
+        base:expression "The attitude control subsystem shall have a mass of no more than 0.15 kg."
+        cdf:sourceId "NWQ-ACS-1"
+        req:derivedFrom MR_1
+        cdf:allocatedTo team:AttitudeControl
+        cdf:constrains components:AttitudeSubsystem
+        cdf:budgetKind "Mass"
+        cdf:limitValue 0.15
+        cdf:limitSense "AtMost"
+    ]
+
+    // ---------------- System level: power allocation to each subsystem ----------------
+    @rdfs:label "NWQ-PAY-2"
+    instance PAY_2 : cdf:SystemRequirement [
+        base:expression "The payload shall consume no more than 8 W averaged over an orbit."
+        cdf:sourceId "NWQ-PAY-2"
+        req:derivedFrom MR_2
+        cdf:allocatedTo team:Payload
+        cdf:constrains components:PayloadSubsystem
+        cdf:budgetKind "Power"
+        cdf:limitValue 8.0
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-DH-2"
+    instance DH_2 : cdf:SystemRequirement [
+        base:expression "The data handling subsystem shall consume no more than 2 W averaged over an orbit."
+        cdf:sourceId "NWQ-DH-2"
+        req:derivedFrom MR_2
+        cdf:allocatedTo team:Systems
+        cdf:constrains components:DataHandlingSubsystem
+        cdf:budgetKind "Power"
+        cdf:limitValue 2.0
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-COM-2"
+    instance COM_2 : cdf:SystemRequirement [
+        base:expression "The communications subsystem shall consume no more than 5 W averaged over an orbit."
+        cdf:sourceId "NWQ-COM-2"
+        req:derivedFrom MR_2
+        cdf:allocatedTo team:Communications
+        cdf:constrains components:CommsSubsystem
+        cdf:budgetKind "Power"
+        cdf:limitValue 5.0
+        cdf:limitSense "AtMost"
+    ]
+    // ---------------- Subsystem level ----------------
+    @rdfs:label "NWQ-PAY-3"
+    instance PAY_3 : cdf:SubsystemRequirement [
+        base:expression "The water-quality imager shall have a mass of no more than 3.3 kg, leaving 0.5 kg of the payload allocation for the processor."
+        cdf:sourceId "NWQ-PAY-3"
+        req:derivedFrom PAY_1
+        cdf:allocatedTo team:Payload
+        cdf:constrains components:WaterQualityImager
+        cdf:budgetKind "Mass"
+        cdf:limitValue 3.3
+        cdf:limitSense "AtMost"
+    ]
+    @rdfs:label "NWQ-ACS-2"
+    instance ACS_2 : cdf:SubsystemRequirement [
+        base:expression "The attitude control subsystem shall consume no more than TBD W averaged over an orbit."
+        cdf:sourceId "NWQ-ACS-2"
+        req:derivedFrom SR_2
+        cdf:allocatedTo team:AttitudeControl
+        cdf:constrains components:AttitudeSubsystem
+    ]
+}
