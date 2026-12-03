@@ -1,0 +1,30 @@
+$ find deps -maxdepth 5
+deps
+deps/@abdallashaker
+deps/@abdallashaker/cdf-mission-method
+deps/@abdallashaker/cdf-mission-method/README.md
+deps/@abdallashaker/cdf-mission-method/md
+deps/@abdallashaker/cdf-mission-method/md/cdf
+deps/@abdallashaker/cdf-mission-method/md/cdf/activities.md
+deps/@abdallashaker/cdf-mission-method/md/cdf/analysis.md
+deps/@abdallashaker/cdf-mission-method/md/cdf/decisions.md
+deps/@abdallashaker/cdf-mission-method/md/cdf/exchanges.md
+deps/@abdallashaker/cdf-mission-method/md/cdf/requirements.md
+deps/@abdallashaker/cdf-mission-method/md/cdf/system-analysis
+deps/@abdallashaker/cdf-mission-method/oml
+deps/@abdallashaker/cdf-mission-method/oml/cdf.example
+deps/@abdallashaker/cdf-mission-method/oml/cdf.example/method
+deps/@abdallashaker/cdf-mission-method/oml/opencaesar.io
+deps/@abdallashaker/cdf-mission-method/oml/opencaesar.io/isq.oml
+deps/@abdallashaker/cdf-mission-method/oml/opencaesar.io/si.oml
+deps/@abdallashaker/cdf-mission-method/oml/www.modelware.io
+deps/@abdallashaker/cdf-mission-method/oml/www.modelware.io/sierra
+deps/@abdallashaker/cdf-mission-method/package.json
+
+$ cat deps/@abdallashaker/cdf-mission-method/package.json
+{
+  "name": "@abdallashaker/cdf-mission-method",
+  "version": "0.1.0",
+  "description": "Mission analysis and multidisciplinary coordination",
+  "_omlGenerated": true
+}

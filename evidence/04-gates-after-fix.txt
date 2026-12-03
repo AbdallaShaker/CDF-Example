@@ -1,0 +1,17 @@
+$ oml lint
+src\oml\example.com\cdf-example\masses.oml:5:5 warning Prefix 'component' is declared but not used
+src\oml\example.com\cdf-example\masses.oml:7:5 warning Prefix 'components' is declared but not used
+src\oml\example.com\cdf-example\masses.oml:6:5 warning Prefix 'si' is declared but not used
+lint: 30 OML file(s) checked with 0 error(s) and 3 warning(s). [1ms]
+
+$ oml validate
+src\oml\example.com\cdf-example\masses.oml:5:5 warning Prefix 'component' is declared but not used
+src\oml\example.com\cdf-example\masses.oml:7:5 warning Prefix 'components' is declared but not used
+src\oml\example.com\cdf-example\masses.oml:6:5 warning Prefix 'si' is declared but not used
+validate: 3 SHACL target(s) scanned [6ms]
+
+$ oml reason
+src\oml\example.com\cdf-example\masses.oml:5:5 warning Prefix 'component' is declared but not used
+src\oml\example.com\cdf-example\masses.oml:7:5 warning Prefix 'components' is declared but not used
+src\oml\example.com\cdf-example\masses.oml:6:5 warning Prefix 'si' is declared but not used
+reason: 25 ontology file(s) checked via 4 import root(s) [1.4s]

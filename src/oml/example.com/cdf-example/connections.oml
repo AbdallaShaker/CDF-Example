@@ -1,0 +1,38 @@
+@dc:title "Nile water-quality satellite: interfaces"
+@dc:description "Ports of the parts and the connections between them."
+description <https://example.com/cdf-example/connections#> as connections {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    uses <https://www.modelware.io/sierra/component#> as component
+    extends <https://example.com/cdf-example/components#> as components
+
+    ref instance components:WaterQualityImager [ component:hasPort Imager.Data_Out component:hasPort Imager.Power_In ]
+    instance Imager.Data_Out : component:Port [ component:direction "Out" ]
+    instance Imager.Power_In : component:Port [ component:direction "In" ]
+    ref instance components:ImageProcessor [ component:hasPort Processor.Data_In component:hasPort Processor.Data_Out ]
+    instance Processor.Data_In : component:Port [ component:direction "In" ]
+    instance Processor.Data_Out : component:Port [ component:direction "Out" ]
+    ref instance components:Battery [ component:hasPort Battery.Power_Out ]
+    instance Battery.Power_Out : component:Port [ component:direction "Out" ]
+    ref instance components:FlightComputer [ component:hasPort Computer.Data_In component:hasPort Computer.Data_Out ]
+    instance Computer.Data_In : component:Port [ component:direction "In" ]
+    instance Computer.Data_Out : component:Port [ component:direction "Out" ]
+    ref instance components:SBandRadio [ component:hasPort Radio.Data_In ]
+    instance Radio.Data_In : component:Port [ component:direction "In" ]
+    ref instance components:SunSensor [ component:hasPort SunSensor.Attitude_Out ]
+    instance SunSensor.Attitude_Out : component:Port [ component:direction "Out" ]
+
+    @rdfs:label "Raw images"
+    instance RawImages : component:Signal [ ]
+    @rdfs:label "Water-quality products"
+    instance WaterQualityProducts : component:Signal [ ]
+    @rdfs:label "Downlink packets"
+    instance DownlinkPackets : component:Signal [ ]
+    @rdfs:label "Bus power"
+    instance BusPower : component:Energy [ ]
+
+    relation instance Imager_to_Processor : component:Connection [ from Imager.Data_Out to Processor.Data_In component:transfers RawImages ]
+    relation instance Processor_to_Computer : component:Connection [ from Processor.Data_Out to Computer.Data_In component:transfers WaterQualityProducts ]
+    relation instance Computer_to_Radio : component:Connection [ from Computer.Data_Out to Radio.Data_In component:transfers DownlinkPackets ]
+    relation instance Battery_to_Imager : component:Connection [ from Battery.Power_Out to Imager.Power_In component:transfers BusPower ]
+}

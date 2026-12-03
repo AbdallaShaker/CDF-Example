@@ -1,0 +1,15 @@
+First `oml validate` run on the consumer (before the fix):
+
+  element: PayloadToDataHandling
+  property: Exchange purpose
+  message: Exchange purpose must be recorded with the correct type.
+  element: PayloadToPower
+  property: Exchange purpose
+  message: Exchange purpose must be recorded with the correct type.
+validate: 3 SHACL target(s) scanned; 1 failing block(s), 2 error(s), 0 warning(s)
+
+Cause: the methodology's exchanges editor (installed from the package, md/cdf/exchanges.md)
+requires a base:description ("Exchange purpose") on every cdf:Exchange. The two exchanges
+in work.oml had none.
+
+Fix: added a base:description to PayloadToPower and PayloadToDataHandling in work.oml.

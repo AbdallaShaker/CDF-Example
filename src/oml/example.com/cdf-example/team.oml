@@ -1,0 +1,28 @@
+@dc:title "Nile water-quality satellite: CDF team"
+@dc:description "Disciplines and lead engineers taking part in the concurrent design study."
+description <https://example.com/cdf-example/team#> as team {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    uses <https://www.modelware.io/sierra/base#> as base
+    uses <https://www.modelware.io/sierra/entity#> as ^entity
+
+    @rdfs:label "Systems"
+    instance Systems : entity:Discipline [ base:description "System design, budgets and data handling." ]
+    @rdfs:label "Payload"
+    instance Payload : entity:Discipline [ base:description "Water-quality imager and its processing." ]
+    @rdfs:label "Power"
+    instance Power : entity:Discipline [ base:description "Power generation, storage and distribution." ]
+    @rdfs:label "Communications"
+    instance Communications : entity:Discipline [ base:description "Downlink and ground contact." ]
+    @rdfs:label "Attitude control"
+    instance AttitudeControl : entity:Discipline [ base:description "Pointing the imager at the river." ]
+
+    @rdfs:label "Systems lead"
+    instance SystemsLead : entity:DomainExpert [ entity:hasExpertiseIn Systems ]
+    @rdfs:label "Payload lead"
+    instance PayloadLead : entity:DomainExpert [ entity:hasExpertiseIn Payload ]
+    @rdfs:label "Power lead"
+    instance PowerLead : entity:DomainExpert [ entity:hasExpertiseIn Power ]
+    @rdfs:label "Communications lead"
+    instance CommsLead : entity:DomainExpert [ entity:hasExpertiseIn Communications ]
+}

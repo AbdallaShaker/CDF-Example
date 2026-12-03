@@ -1,0 +1,67 @@
+@dc:title "Nile water-quality satellite: components"
+@dc:description "Product breakdown of the satellite with the discipline responsible for each element."
+description <https://example.com/cdf-example/components#> as components {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    uses <https://www.modelware.io/sierra/base#> as base
+    uses <https://www.modelware.io/sierra/component#> as component
+    uses <https://www.modelware.io/sierra/cdf#> as cdf
+    extends <https://example.com/cdf-example/team#> as team
+
+    @rdfs:label "Nile Water-Quality Satellite"
+    instance NileWQSat : component:Component [
+        base:description "Small satellite that monitors turbidity and algae along the Nile."
+        base:contains PayloadSubsystem
+        base:contains PowerSubsystem
+        base:contains DataHandlingSubsystem
+        base:contains CommsSubsystem
+        base:contains AttitudeSubsystem
+        cdf:responsibleDiscipline team:Systems
+    ]
+
+    @rdfs:label "Payload"
+    instance PayloadSubsystem : component:Subsystem [
+        base:contains WaterQualityImager
+        base:contains ImageProcessor
+        cdf:responsibleDiscipline team:Payload
+    ]
+    @rdfs:label "Power"
+    instance PowerSubsystem : component:Subsystem [
+        base:contains SolarPanels
+        base:contains Battery
+        cdf:responsibleDiscipline team:Power
+    ]
+    @rdfs:label "Data handling"
+    instance DataHandlingSubsystem : component:Subsystem [
+        base:contains FlightComputer
+        cdf:responsibleDiscipline team:Systems
+    ]
+    @rdfs:label "Communications"
+    instance CommsSubsystem : component:Subsystem [
+        base:contains SBandRadio
+        cdf:responsibleDiscipline team:Communications
+    ]
+    @rdfs:label "Attitude control"
+    instance AttitudeSubsystem : component:Subsystem [
+        base:contains SunSensor
+        base:contains Magnetorquer
+        cdf:responsibleDiscipline team:AttitudeControl
+    ]
+
+    @rdfs:label "Water-quality imager"
+    instance WaterQualityImager : component:PhysicalPart [ cdf:responsibleDiscipline team:Payload ]
+    @rdfs:label "Image processor"
+    instance ImageProcessor : component:PhysicalPart [ cdf:responsibleDiscipline team:Payload ]
+    @rdfs:label "Solar panels"
+    instance SolarPanels : component:PhysicalPart [ cdf:responsibleDiscipline team:Power ]
+    @rdfs:label "Battery"
+    instance Battery : component:PhysicalPart [ cdf:responsibleDiscipline team:Power ]
+    @rdfs:label "Flight computer"
+    instance FlightComputer : component:PhysicalPart [ cdf:responsibleDiscipline team:Systems ]
+    @rdfs:label "S-band radio"
+    instance SBandRadio : component:PhysicalPart [ cdf:responsibleDiscipline team:Communications ]
+    @rdfs:label "Magnetorquer"
+    instance Magnetorquer : component:PhysicalPart [ cdf:responsibleDiscipline team:AttitudeControl ]
+    @rdfs:label "Sun sensor"
+    instance SunSensor : component:PhysicalPart [ ]
+}

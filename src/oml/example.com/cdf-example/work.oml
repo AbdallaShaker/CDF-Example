@@ -1,0 +1,55 @@
+@dc:title "Nile water-quality satellite: activities and exchanges"
+@dc:description "Discipline activities of the study and the data they hand over to each other."
+description <https://example.com/cdf-example/work#> as work {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    uses <https://www.modelware.io/sierra/base#> as base
+    uses <https://www.modelware.io/sierra/process#> as process
+    uses <https://www.modelware.io/sierra/cdf#> as cdf
+    extends <https://example.com/cdf-example/team#> as team
+
+    @rdfs:label "Payload power demand"
+    instance PayloadPowerDemand : process:DataProduct [ base:description "Peak and average imager power." ]
+    @rdfs:label "Image data volume"
+    instance ImageDataVolume : process:DataProduct [ base:description "Daily image data volume to store and downlink." ]
+
+    @rdfs:label "Payload design"
+    instance PayloadDesign : cdf:DesignActivity [
+        cdf:inDiscipline team:Payload
+        cdf:performedBy team:PayloadLead
+        cdf:producesData PayloadPowerDemand
+        cdf:producesData ImageDataVolume
+    ]
+    @rdfs:label "Power design"
+    instance PowerDesign : cdf:DesignActivity [
+        cdf:inDiscipline team:Power
+        cdf:performedBy team:PowerLead
+        cdf:needsInput PayloadPowerDemand
+    ]
+    @rdfs:label "Data handling design"
+    instance DataHandlingDesign : cdf:DesignActivity [
+        cdf:inDiscipline team:Systems
+        cdf:performedBy team:SystemsLead
+        cdf:needsInput ImageDataVolume
+    ]
+    @rdfs:label "Link design"
+    instance LinkDesign : cdf:DesignActivity [
+        cdf:inDiscipline team:Communications
+        cdf:performedBy team:CommsLead
+    ]
+
+    @rdfs:label "Payload to power"
+    instance PayloadToPower : cdf:Exchange [
+        base:description "Imager power demand so the power team can size the battery and panels."
+        cdf:sourceActivity PayloadDesign
+        cdf:targetActivity PowerDesign
+        cdf:sharedData PayloadPowerDemand
+    ]
+    @rdfs:label "Payload to data handling"
+    instance PayloadToDataHandling : cdf:Exchange [
+        base:description "Daily image data volume so the systems team can size storage."
+        cdf:sourceActivity PayloadDesign
+        cdf:targetActivity DataHandlingDesign
+        cdf:sharedData ImageDataVolume
+    ]
+}

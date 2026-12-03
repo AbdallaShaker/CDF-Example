@@ -1,0 +1,2 @@
+$ oml render -m src/md -b build/web -c src/oml/example.com/cdf-example/bundle.oml
+render: 23 markdown file(s) rendered in build\web [4.3s]

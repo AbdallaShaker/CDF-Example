@@ -1,0 +1,17 @@
+@dc:title "Nile water-quality satellite: mass budget"
+@dc:description "Part masses (first estimates), entered for the Mass budget page."
+description <https://example.com/cdf-example/masses#> as masses {
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <https://www.modelware.io/sierra/component#> as component
+    uses <http://opencaesar.io/si/> as si
+    extends <https://example.com/cdf-example/components#> as components
+
+    ref instance components:WaterQualityImager [ component:mass 3.2^^si:kg ]
+    ref instance components:ImageProcessor [ component:mass 0.4^^si:kg ]
+    ref instance components:SolarPanels [ component:mass 1.1^^si:kg ]
+    ref instance components:Battery [ component:mass 0.6^^si:kg ]
+    ref instance components:FlightComputer [ component:mass 0.3^^si:kg ]
+    ref instance components:SBandRadio [ component:mass 0.25^^si:kg ]
+    ref instance components:SunSensor [ component:mass 0.05^^si:kg ]
+    ref instance components:Magnetorquer [ component:mass 0.15^^si:kg ]
+}

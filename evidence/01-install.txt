@@ -1,0 +1,6 @@
+$ oml install -r http://localhost:4873
+
+added 1 package in 778ms
+
+✓ Installed 1 package(s) into deps/
+  • @abdallashaker/cdf-mission-method@0.1.0

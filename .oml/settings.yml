@@ -1,0 +1,15 @@
+oml-code:
+  schemaVersion: 1
+
+project:
+  name: "@abdallashaker/cdf-example"
+  version: 0.1.0
+  description: "A small satellite study built with the packaged CDF mission-analysis method"
+
+sources: [ src ]
+
+dependencies:
+  "@abdallashaker/cdf-mission-method": "^0.1.1"
+
+defaults:
+  render: -m src/md -b build/web -c src/oml/example.com/cdf-example/bundle.oml
